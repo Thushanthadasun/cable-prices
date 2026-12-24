@@ -19,7 +19,7 @@ td{white-space:normal}
 </style></head><body>
 <h2 style="margin:0 0 4px">Cable Market Rates</h2><p><small id="info"></small></p>
 <div class="bar"><label>New price file (optional) <input type="file" id="f" accept=".xlsx,.xls,.csv" multiple></label><input id="q" placeholder="Search: 4C 16, earth 6…"><select id="t"></select><label><input type="checkbox" id="all" checked> Show cables with no price</label><button id="rs">Reset data</button></div>
-<div class="bar"><label>Base copper USD/t (Nov avg) <input type="number" step="any" id="cu0" value="13109" style="width:90px"></label><label>Base LKR per USD <input type="number" step="any" id="fx0" value="332.53" style="width:90px"></label><label>Today copper USD/t <input type="number" step="any" id="cu1" value="11858" style="width:90px"></label><label>Today LKR per USD <input type="number" step="any" id="fx1" value="333.12" style="width:90px"></label><label>Copper share % <input type="number" step="any" id="sh" value="0" style="width:90px"></label></div>
+<div class="bar"><label>Base copper USD/t (Nov avg) <input type="number" step="any" id="cu0" value="13109" style="width:90px"></label><label>Base LKR per USD <input type="number" step="any" id="fx0" value="332.53" style="width:90px"></label><label>Today copper USD/t <input type="number" step="any" id="cu1" value="12017" style="width:90px"></label><label>Today LKR per USD <input type="number" step="any" id="fx1" value="333.24" style="width:90px"></label><label>Copper share % <input type="number" step="any" id="sh" value="60" style="width:90px"></label></div>
 <p><small id="adj"></small></p>
 <div class="bar"><b id="tot"></b></div>
 <div class="w"><table id="m"></table></div>
@@ -50,9 +50,9 @@ const med=a=>{a=[...a].sort((x,y)=>x-y);const n=a.length;return(a[(n-1)>>1]+a[n>
 const n2=v=>v.toLocaleString('en-LK',{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 // ACL published list (acl.lk/products/price_detail, retrieved 2026-12-23): MRP per 100 m incl. VAT
-const L1=[[1,7250],[1.5,14490],[2.5,22250],[4,33720],[6,51240],[10,86100],[16,133960],[25,301190],[35,376480]],L2=[[1.5,28600],[2.5,44950],[4,69490],[6,103520],[10,174560],[16,270070]];
-const ex=v=>Math.round(v/1.18)/100,mk=(d,v)=>['2026-12-23','ACL','acl.lk list',d,ex(v),1];
-const LIST=[...L1.map(([s,v])=>mk(`PVC BROWN (1X${s}MM2)`,v)),...L2.map(([s,v])=>mk(`2 x ${s}mm Cu/PVC/PVC`,v)),mk('EARTH PVC (1X2.5MM2)',19470)];
+const L1=[[1.5, 14490.0], [2.5, 22250.0], [4, 33720.0], [6, 51240.0], [10, 86100.0], [16, 133960.0], [25, 301190.0], [35, 376480.0]],L2=[[1.5, 28600.0], [2.5, 44950.0], [4, 69490.0], [6, 103520.0], [10, 174560.0], [16, 270070.0]];
+const ex=v=>Math.round(v/1.18)/100,mk=(d,v)=>['2026-12-24','ACL','acl.lk list',d,ex(v),1];
+const LIST=[...L1.map(([s,v])=>mk(`PVC BROWN (1X${s}MM2)`,v)),...L2.map(([s,v])=>mk(`2 x ${s}mm Cu/PVC/PVC`,v)),mk('EARTH PVC (1X2.5MM2)',19470.0)];
 const SZ=[1,1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240,300],CAT=[[1,'PVC/PVC or live core'],[2,'PVC/PVC or live core'],[4,'PVC/PVC or live core'],[1,'Earth (G/Y) PVC'],[1,'XLPE/PVC'],[4,'XLPE/PVC'],[4,'XLPE/SWA/PVC'],[4,'PVC/SWA/PVC'],[1,'Fire-resistant LSHF']];
 function build(){const G={},bad=[];
  for(const[cores,type]of CAT)for(const size of SZ){const k=cores+'C × '+size+' mm²|'+type;G[k]={size,cores,type,k,b:{}}}
@@ -75,7 +75,7 @@ let D;
 function draw(){const q=$('q').value.toLowerCase().replace(/ /g,''),t=$('t').value;
  $('m').innerHTML='<tr><th>Cable<th>Price (LKR/m, without VAT)<th>Lowest<th>Highest<th>Spread<th>Brands (latest)<th>Price date<th>Qty (m)</tr>'+D.list.filter(g=>(!t||g.type===t)&&(g.k+g.cores+'c'+g.size).toLowerCase().replace(/[ |×]/g,'').includes(q.replace('×',''))&&(g.L.length||$('all').checked)).map(g=>{const age=Math.floor((Date.now()-Date.parse(g.date))/864e5),sp=(g.max/g.min-1)*100;
  if(!g.L.length)return`<tr><td><b>${g.cores}C × ${g.size} mm²</b><br><small>${g.type}</small><td colspan="6" style="text-align:left"><small>${g.est?`Estimate <b>${n2(g.est)}</b> (typical error ±${g.err.toFixed(1)}%), not a quote`:'No price yet: ask suppliers'}</small><td></tr>`;
- return`<tr><td><b>${g.cores}C × ${g.size} mm²</b><br><small>${g.type}</small><td><b>${n2(g.med)}</b><br><small>${g.L.every(x=>x.list)?'ACL list':'From quotes'}</small><td class="ok">${n2(g.min)}<td>${n2(g.max)}<td class="${sp>10?'warn':''}">${g.L.length>1?sp.toFixed(1)+'%':'1 brand'}<td style="text-align:left">${g.L.map(x=>`${esc(x.brand)}${x.list?' <small>(list)</small>':''} ${n2(x.rate)}${Math.abs(x.chg)>=.05?` <span class="warn">${x.chg>0?'▲':'▼'}${Math.abs(x.chg).toFixed(1)}%</span>`:''}`).join('<br>')}<td class="${age>30?'warn':''}">${g.date}<br><small>${age} days</small><td><input type="number" min="0" data-k="${esc(g.k)}" value="${qty[g.k]||''}"></tr>`}).join('')}
+ return`<tr><td><b>${g.cores}C × ${g.size} mm²</b><br><small>${g.type}</small><td><b>${n2(g.med)}</b><br><small>${g.L.every(x=>x.list)?'ACL list':'Adjusted quote'}</small><td class="ok">${n2(g.min)}<td>${n2(g.max)}<td class="${sp>10?'warn':''}">${g.L.length>1?sp.toFixed(1)+'%':'1 brand'}<td style="text-align:left">${g.L.map(x=>`${esc(x.brand)}${x.list?' <small>(list)</small>':''} ${n2(x.rate)}${Math.abs(x.chg)>=.05?` <span class="warn">${x.chg>0?'▲':'▼'}${Math.abs(x.chg).toFixed(1)}%</span>`:''}`).join('<br>')}<td class="${age>30?'warn':''}">${g.date}<br><small>${age} days</small><td><input type="number" min="0" data-k="${esc(g.k)}" value="${qty[g.k]||''}"></tr>`}).join('')}
 function total(){let a=0,b=0;for(const g of D.list.filter(g=>g.L.length)){const n=qty[g.k]||0;a+=n*g.med;b+=n*g.min}$('tot').textContent=`Tender estimate (LKR): median ${n2(a)} · lowest ${n2(b)}`}
 function refresh(){D=build();const t=$('t').value;$('t').innerHTML='<option value="">All types</option>'+[...new Set(D.list.map(g=>g.type))].map(x=>`<option>${x}</option>`).join('');$('t').value=t;
  $('info').textContent=`${rows.length} quotation lines · ${D.list.filter(g=>g.L.length).length} priced cables · LKR per metre · (list) = ACL published price ÷ 1.18, before discount`;
