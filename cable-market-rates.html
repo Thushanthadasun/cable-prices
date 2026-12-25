@@ -19,7 +19,7 @@ td{white-space:normal}
 </style></head><body>
 <h2 style="margin:0 0 4px">Cable Market Rates</h2><p><small id="info"></small></p>
 <div class="bar"><label>New price file (optional) <input type="file" id="f" accept=".xlsx,.xls,.csv" multiple></label><input id="q" placeholder="Search: 4C 16, earth 6…"><select id="t"></select><label><input type="checkbox" id="all" checked> Show cables with no price</label><button id="rs">Reset data</button></div>
-<div class="bar"><label>Base copper USD/t (Nov avg) <input type="number" step="any" id="cu0" value="13109" style="width:90px"></label><label>Base LKR per USD <input type="number" step="any" id="fx0" value="332.53" style="width:90px"></label><label>Today copper USD/t <input type="number" step="any" id="cu1" value="12017" style="width:90px"></label><label>Today LKR per USD <input type="number" step="any" id="fx1" value="333.24" style="width:90px"></label><label>Copper share % <input type="number" step="any" id="sh" value="60" style="width:90px"></label></div>
+<div class="bar"><label>Base copper USD/t (Nov avg) <input type="number" step="any" id="cu0" value="13109" style="width:90px"></label><label>Base LKR per USD <input type="number" step="any" id="fx0" value="332.53" style="width:90px"></label><label>Today copper USD/t <input type="number" step="any" id="cu1" value="12017" style="width:90px"></label><label>Today LKR per USD <input type="number" step="any" id="fx1" value="333.16" style="width:90px"></label><label>Copper share % <input type="number" step="any" id="sh" value="60" style="width:90px"></label></div>
 <p><small id="adj"></small></p>
 <div class="bar"><b id="tot"></b></div>
 <div class="w"><table id="m"></table></div>
@@ -51,7 +51,7 @@ const n2=v=>v.toLocaleString('en-LK',{minimumFractionDigits:2,maximumFractionDig
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 // ACL published list (acl.lk/products/price_detail, retrieved 2026-12-23): MRP per 100 m incl. VAT
 const L1=[[1.5, 14490.0], [2.5, 22250.0], [4, 33720.0], [6, 51240.0], [10, 86100.0], [16, 133960.0], [25, 301190.0], [35, 376480.0]],L2=[[1.5, 28600.0], [2.5, 44950.0], [4, 69490.0], [6, 103520.0], [10, 174560.0], [16, 270070.0]];
-const ex=v=>Math.round(v/1.18)/100,mk=(d,v)=>['2026-12-24','ACL','acl.lk list',d,ex(v),1];
+const ex=v=>Math.round(v/1.18)/100,mk=(d,v)=>['2026-12-25','ACL','acl.lk list',d,ex(v),1];
 const LIST=[...L1.map(([s,v])=>mk(`PVC BROWN (1X${s}MM2)`,v)),...L2.map(([s,v])=>mk(`2 x ${s}mm Cu/PVC/PVC`,v)),mk('EARTH PVC (1X2.5MM2)',19470.0)];
 const SZ=[1,1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240,300],CAT=[[1,'PVC/PVC or live core'],[2,'PVC/PVC or live core'],[4,'PVC/PVC or live core'],[1,'Earth (G/Y) PVC'],[1,'XLPE/PVC'],[4,'XLPE/PVC'],[4,'XLPE/SWA/PVC'],[4,'PVC/SWA/PVC'],[1,'Fire-resistant LSHF']];
 function build(){const G={},bad=[];
