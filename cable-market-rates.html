@@ -51,7 +51,7 @@ const n2=v=>v.toLocaleString('en-LK',{minimumFractionDigits:2,maximumFractionDig
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 // ACL published list (acl.lk/products/price_detail, retrieved 2026-12-23): MRP per 100 m incl. VAT
 const L1=[[1.5, 14490.0], [2.5, 22250.0], [4, 33720.0], [6, 51240.0], [10, 86100.0], [16, 133960.0], [25, 301190.0], [35, 376480.0]],L2=[[1.5, 28600.0], [2.5, 44950.0], [4, 69490.0], [6, 103520.0], [10, 174560.0], [16, 270070.0]];
-const ex=v=>Math.round(v/1.18)/100,mk=(d,v)=>['2027-01-01','ACL','acl.lk list',d,ex(v),1];
+const ex=v=>Math.round(v/1.18)/100,mk=(d,v)=>['2027-01-02','ACL','acl.lk list',d,ex(v),1];
 const LIST=[...L1.map(([s,v])=>mk(`PVC BROWN (1X${s}MM2)`,v)),...L2.map(([s,v])=>mk(`2 x ${s}mm Cu/PVC/PVC`,v)),mk('EARTH PVC (1X2.5MM2)',19470.0)];
 const SZ=[1,1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240,300],CAT=[[1,'PVC/PVC or live core'],[2,'PVC/PVC or live core'],[4,'PVC/PVC or live core'],[1,'Earth (G/Y) PVC'],[1,'XLPE/PVC'],[4,'XLPE/PVC'],[4,'XLPE/SWA/PVC'],[4,'PVC/SWA/PVC'],[1,'Fire-resistant LSHF']];
 function build(){const G={},bad=[];
